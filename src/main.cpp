@@ -52,5 +52,3 @@ F4SE_PLUGIN_LOAD(const F4SE::LoadInterface* f4se)
     spdlog::info("LISTENER_OK: waiting for F4SE lifecycle messages");
     return true;
 }
-
-

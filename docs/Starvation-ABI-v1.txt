@@ -1,0 +1,20 @@
+Starvation bridge ABI v1
+
+Provider: ReflectDamage 0.3.1 or later retaining ABI v1.
+Consumer: HungerBar 0.3.0 and later.
+Platform: Windows x64. Module: ReflectDamage.dll.
+Export: extern "C" bool RD_ApplyStarvationDamage(float healthPoints).
+The float is positive absolute health points, not a percentage. The bool reports
+whether the damage was submitted to the native health commit. This is not a
+promise that native death has completed; death can finish on another thread.
+Call only from the game's task/event context. Never call from an external worker.
+The provider validates finite positive input and a living player. It permits
+only this explicit starvation path to bypass the health shield and authorizes
+native death for lethal starvation. Ordinary shield behavior stays unchanged.
+
+HungerBar resolves the export dynamically. There is no import-library or sibling
+source dependency. Without a compatible provider, HUD, nutrition, AP and sprint
+features still work; starvation health damage is disabled and logged once.
+The ABI v1 header is vendored byte-for-byte in both repositories. The workspace
+checks these copies match. Change the export name for a future incompatible ABI;
+do not silently change the v1 calling convention, parameter or result.

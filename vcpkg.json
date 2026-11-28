@@ -1,6 +1,6 @@
 {
   "name": "reflect-damage",
-  "version-string": "0.2.0",
+  "version-string": "0.3.1",
   "dependencies": [
     "fmt",
     "spdlog",

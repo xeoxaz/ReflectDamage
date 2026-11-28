@@ -171,6 +171,3 @@ F4SE_PLUGIN_LOAD(const F4SE::LoadInterface* f4se)
     spdlog::info("TEST_PLUGIN_READY: controlled, unsaved engine test session");
     return F4SE::GetMessagingInterface()->RegisterListener(Message);
 }
-
-
-

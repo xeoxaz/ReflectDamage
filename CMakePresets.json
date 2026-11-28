@@ -3,25 +3,15 @@
   "configurePresets": [
     {
       "name": "windows",
-      "displayName": "Windows x64, standalone MSVC 2026 Build Tools",
       "generator": "Visual Studio 18 2026",
       "architecture": "x64",
-      "binaryDir": "${sourceDir}/../../work/build-2026",
+      "binaryDir": "${sourceDir}/build",
       "cacheVariables": {
-        "REFLECT_DAMAGE_BUILD_TESTS": "OFF",
-        "BUILD_TERMINAL_CAPTURE": "OFF",
-        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/../../work/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "CMAKE_TOOLCHAIN_FILE": "$env{FALLOUT4_DEPS}/vcpkg/scripts/buildsystems/vcpkg.cmake",
         "VCPKG_TARGET_TRIPLET": "x64-windows-static-md",
-        "VCPKG_INSTALLED_DIR": "${sourceDir}/../../work/vcpkg_installed"
-      }
-    },
-    {
-      "name": "development",
-      "displayName": "All Fallout 4 development targets",
-      "inherits": "windows",
-      "cacheVariables": {
-        "REFLECT_DAMAGE_BUILD_TESTS": "ON",
-        "BUILD_TERMINAL_CAPTURE": "ON"
+        "VCPKG_INSTALLED_DIR": "$env{FALLOUT4_DEPS}/vcpkg_installed",
+        "COMMONLIBF4_ROOT": "$env{FALLOUT4_DEPS}/F4SEMenuFramework/extern/commonlibf4",
+        "BUILD_TESTING": "ON"
       }
     }
   ],
@@ -30,13 +20,7 @@
       "name": "windows",
       "configurePreset": "windows",
       "configuration": "RelWithDebInfo",
-      "jobs": 6
-    },
-    {
-      "name": "development",
-      "configurePreset": "development",
-      "configuration": "RelWithDebInfo",
-      "jobs": 6
+      "jobs": 3
     }
   ]
 }

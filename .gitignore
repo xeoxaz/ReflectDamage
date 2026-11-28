@@ -20,3 +20,5 @@
 *.fos
 *.f4se
 *.user
+
+/stage/

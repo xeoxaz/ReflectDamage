@@ -1,4 +1,6 @@
 #include "Shield.h"
+#include "../include/ReflectDamage/StarvationAPI.h"
+#include <type_traits>
 #include <F4SE/F4SE.h>
 #include <RE/A/ACTOR_VALUE_MODIFIER.h>
 #include <RE/A/ActorValue.h>
@@ -106,6 +108,8 @@ extern "C" __declspec(dllexport) bool RD_ApplyStarvationDamage(float amount)
     return true;
 }
 
+static_assert(std::is_same_v<decltype(&RD_ApplyStarvationDamage),ReflectDamageAPI::ApplyStarvationDamage>);
+
 bool Install()
 {
     if (original) return true;
@@ -188,4 +192,3 @@ bool Install()
     return true;
 }
 }
-

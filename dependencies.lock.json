@@ -1,0 +1,17 @@
+{
+  "gameRuntime": "1.11.240.0",
+  "f4se": "0.7.9",
+  "commonLibF4Repository": "https://github.com/DCCStudios/F4SEMenuFramework",
+  "commonLibF4Commit": "b19f965fb0bac7e69b2f0df227036bc59e079e1b",
+  "vcpkgRepository": "https://github.com/microsoft/vcpkg",
+  "vcpkgCommit": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
+  "cmake": "4.5.1",
+  "architecture": "x64",
+  "triplet": "x64-windows-static-md",
+  "addressLibraryFile": "version-1-11-240-0.bin",
+  "addressLibrarySha256": "65985CC2259384A13CFFB538D74776E422E62B0CD3766485A000620242B72B06",
+  "mo2": "2.5.2",
+  "msvc": "19.52.37029.0",
+  "windowsSdk": "10.0.26100.0",
+  "commonLibF4Subdirectory": "extern/commonlibf4"
+}
